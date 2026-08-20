@@ -214,7 +214,7 @@ export default function App() {
       </main>
 
       {/* Footer with real live ticking UTC timestamp and system telemetry */}
-      <footer className="h-9 bg-[#020617] border-t border-[#1E293B] flex items-center justify-between px-4 sm:px-6 text-[11px] font-mono text-[#64748B]">
+      <footer className="h-auto min-h-9 bg-[#020617] border-t border-[#1E293B] flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-3 sm:px-6 py-1.5 text-[11px] font-mono text-[#64748B]">
         <div className="flex items-center space-x-2">
           <span className={`w-2 h-2 rounded-full ${liveStreamActive ? 'bg-[#4ADE80] animate-pulse' : 'bg-[#FBBF24]'}`}></span>
           <span className="text-[#4ADE80] font-semibold">

@@ -198,7 +198,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => onNavigateTab('g12track')}
               className="px-4 py-2 bg-[#0369A1] hover:bg-[#0284C7] text-white text-xs font-bold uppercase tracking-wider rounded transition-colors flex items-center space-x-1.5 shadow-md border border-[#38BDF8]"

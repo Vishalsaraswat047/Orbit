@@ -260,7 +260,7 @@ export const G12LiveTrackerView: React.FC<G12LiveTrackerViewProps> = ({
 
         {/* 2D Equirectangular World Ground Track SVG Map */}
         <div className="mt-4 bg-[#080B10] border border-[#1E293B] rounded p-2 overflow-x-auto">
-          <svg viewBox={`0 0 ${mapWidth} ${mapHeight}`} className="w-full h-auto min-w-[700px] select-none">
+          <svg viewBox={`0 0 ${mapWidth} ${mapHeight}`} className="w-full h-auto select-none">
             {/* Background Grid */}
             <rect x="0" y="0" width={mapWidth} height={mapHeight} fill="#080B10" />
             

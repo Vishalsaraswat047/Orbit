@@ -109,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Live Stream Toggles and Step Button */}
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Simulation Rate Multipliers */}
           <div className="flex items-center bg-[#0F172A] border border-[#1E293B] rounded px-1 py-0.5 space-x-1 text-[10px] font-mono">
             <button

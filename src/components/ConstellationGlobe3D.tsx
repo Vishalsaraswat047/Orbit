@@ -292,7 +292,7 @@ export const ConstellationGlobe3D: React.FC<ConstellationGlobe3DProps> = ({
       </div>
 
       {/* Selected Satellite Telemetry HUD (Bottom Left) */}
-      <div className="absolute bottom-4 left-4 bg-slate-900/95 backdrop-blur-md p-3.5 rounded-xl border border-cyan-500/30 max-w-sm text-xs font-mono shadow-xl">
+      <div className="absolute bottom-4 left-4 bg-slate-900/95 backdrop-blur-md p-3.5 rounded-xl border border-cyan-500/30 max-w-sm w-[calc(100%-2rem)] text-xs font-mono shadow-xl">
         <div className="flex items-center justify-between border-b border-slate-800 pb-2 mb-2">
           <div className="flex items-center space-x-2">
             <span className="px-2 py-0.5 bg-cyan-950 text-cyan-300 rounded font-bold text-sm border border-cyan-700">
