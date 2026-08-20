@@ -126,7 +126,19 @@ export function calculateG12State(timestampMs: number = Date.now()): G12LiveStat
   
   const raanRad = ((72.4 - (0.041 * deltaT / 86400)) * Math.PI) / 180; // nodal precession
   const meanAnomaly = (0.85 + (meanMotionRadPerSec * deltaT)) % (2 * Math.PI);
-  const trueAnomaly = meanAnomaly + (2 * e * Math.sin(meanAnomaly));
+
+  // Exact Kepler's equation solve: E - e*sin(E) = M (Newton-Raphson)
+  let eccAnomaly = meanAnomaly;
+  for (let k = 0; k < 6; k++) {
+    eccAnomaly = eccAnomaly -
+      (eccAnomaly - e * Math.sin(eccAnomaly) - meanAnomaly) /
+      (1.0 - e * Math.cos(eccAnomaly));
+  }
+  // True anomaly from eccentric anomaly
+  const trueAnomaly = 2.0 * Math.atan2(
+    Math.sqrt(1.0 + e) * Math.sin(eccAnomaly / 2.0),
+    Math.sqrt(1.0 - e) * Math.cos(eccAnomaly / 2.0)
+  );
   const argPerigeeRad = (142.1 * Math.PI) / 180;
   const u = argPerigeeRad + trueAnomaly; // argument of latitude
   
@@ -299,7 +311,18 @@ function calculateG12StateFast(timestampMs: number): { lat: number; lng: number;
   
   const raanRad = ((72.4 - (0.041 * deltaT / 86400)) * Math.PI) / 180;
   const meanAnomaly = (0.85 + (meanMotionRadPerSec * deltaT)) % (2 * Math.PI);
-  const trueAnomaly = meanAnomaly + (2 * e * Math.sin(meanAnomaly));
+
+  // Exact Kepler's equation solve: E - e*sin(E) = M (Newton-Raphson)
+  let eccAnomaly = meanAnomaly;
+  for (let k = 0; k < 6; k++) {
+    eccAnomaly = eccAnomaly -
+      (eccAnomaly - e * Math.sin(eccAnomaly) - meanAnomaly) /
+      (1.0 - e * Math.cos(eccAnomaly));
+  }
+  const trueAnomaly = 2.0 * Math.atan2(
+    Math.sqrt(1.0 + e) * Math.sin(eccAnomaly / 2.0),
+    Math.sqrt(1.0 - e) * Math.cos(eccAnomaly / 2.0)
+  );
   const u = ((142.1 * Math.PI) / 180) + trueAnomaly;
   
   const rKm = (a * (1 - e * e)) / (1 + e * Math.cos(trueAnomaly));
