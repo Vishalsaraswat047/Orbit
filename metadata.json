@@ -1,6 +1,0 @@
-{
-  "name": "GNSS-PREDICT",
-  "description": "AI-Driven Satellite Clock & Ephemeris Error Prediction and PNT Reliability Platform",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

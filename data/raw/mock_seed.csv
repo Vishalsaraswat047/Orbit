@@ -1,0 +1,6 @@
+Time,Satellite,Clock Uploaded (ns),Clock Modelled (ns),Clock Error (ns),Ephemeris Uploaded (m),Ephemeris Modelled (m),Ephemeris Error (m)
+Day 1 00:00,SAT-01,100.42,100.30,0.12,26560.42,26560.38,0.04
+Day 1 00:15,SAT-01,100.51,100.36,0.15,26560.51,26560.44,0.07
+Day 1 00:30,SAT-01,100.63,100.44,0.19,26560.63,26560.53,0.10
+Day 1 00:45,SAT-01,100.78,100.54,0.24,26560.78,26560.64,0.14
+Day 1 01:00,SAT-01,100.95,100.67,0.28,26560.95,26560.80,0.15

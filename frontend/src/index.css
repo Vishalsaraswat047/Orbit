@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  @apply bg-space-950 text-space-50 font-sans antialiased;
+}
+
+#root {
+  @apply min-h-screen flex flex-col;
+}
+
+input, select, textarea {
+  @apply bg-space-800 border-space-600 text-space-50 rounded-lg px-3 py-2 focus:ring-2 focus:ring-space-400 focus:border-space-400 transition-colors;
+}
+
+button {
+  @apply transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-space-400;
+}
+
+.chart-container {
+  @apply w-full h-80 bg-space-900/50 rounded-xl border border-space-700;
+}
+
+.risk-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.risk-low { @apply bg-green-900/30 text-green-300 border border-green-800; }
+.risk-medium { @apply bg-yellow-900/30 text-yellow-300 border border-yellow-800; }
+.risk-high { @apply bg-orange-900/30 text-orange-300 border border-orange-800; }
+.risk-critical { @apply bg-red-900/30 text-red-300 border border-red-800; }
+
+.trend-stable { @apply text-space-400; }
+.trend-increasing { @apply text-yellow-400; }
+.trend-rapid-growth { @apply text-orange-400; }
+.trend-decreasing { @apply text-green-400; }
+.trend-oscillating { @apply text-purple-400; }
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-track { @apply bg-space-900; }
+.scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-space-600 rounded-full; }
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { @apply bg-space-500; }
