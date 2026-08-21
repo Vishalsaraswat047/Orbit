@@ -45,3 +45,102 @@ button {
 .scrollbar-thin::-webkit-scrollbar-track { @apply bg-space-900; }
 .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-space-600 rounded-full; }
 .scrollbar-thin::-webkit-scrollbar-thumb:hover { @apply bg-space-500; }
+
+/* Live animations */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes live-progress {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.02); }
+}
+
+@keyframes trend-icon {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2px); }
+}
+
+@keyframes row-enter {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes live-ping {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.animate-fade-in { animation: fade-in 0.4s ease-out forwards; }
+.animate-slide-up { animation: slide-up 0.5s ease-out forwards; }
+.animate-live-progress { animation: live-progress 2s ease-in-out infinite; }
+.animate-pulse-subtle { animation: pulse-subtle 2s ease-in-out infinite; }
+.animate-trend-icon { animation: trend-icon 1.5s ease-in-out infinite; }
+.animate-row-enter { animation: row-enter 0.4s ease-out forwards; }
+.animate-live-ping { animation: live-ping 2s ease-out infinite; }
+
+/* Live indicator dot */
+.live-dot {
+  @apply relative;
+}
+.live-dot::after {
+  content: "";
+  @apply absolute -top-1 -right-1 h-2.5 w-2.5 bg-green-400 rounded-full animate-live-ping;
+}
+
+/* Smooth value transitions */
+.value-transition {
+  @apply transition-all duration-500 ease-out;
+}
+
+/* Hover lift effect */
+.hover-lift {
+  @apply transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-sky-500/10;
+}
+
+/* Data update flash */
+.data-updated {
+  animation: data-flash 0.8s ease-out;
+}
+@keyframes data-flash {
+  0% { background-color: rgba(56, 189, 248, 0.3); }
+  100% { background-color: transparent; }
+}
+
+/* Chart container enhancements */
+.chart-container {
+  @apply w-full h-80 bg-space-900/50 rounded-xl border border-space-700 transition-all duration-300 hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/10;
+}
+
+/* Scrollbar */
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-track { @apply bg-space-900; }
+.scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-space-600 rounded-full; }
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { @apply bg-space-500; }
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  @apply outline-none ring-2 ring-sky-400 ring-offset-2 ring-offset-space-950;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
